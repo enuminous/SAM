@@ -126,7 +126,7 @@ theorem h1_verified_sound (r : Report) (hv : h1 r = .verified) :
     | false => simp [h1, ht, hc] at hv
     | true =>
       have ha : resolve t.allTwelve = .verified := by simpa [h1, ht, hc] using hv
-      exact ⟨t, ht, hc, (resolve_verified _).mp ha⟩
+      exact ⟨t, by first | exact ht | rfl, hc, (resolve_verified _).mp ha⟩
 
 /-- A negative H1 resolution also requires complete consistent evidence. -/
 theorem h1_contradicted_sound (r : Report) (hv : h1 r = .contradicted) :
@@ -138,7 +138,7 @@ theorem h1_contradicted_sound (r : Report) (hv : h1 r = .contradicted) :
     | false => simp [h1, ht, hc] at hv
     | true =>
       have ha : resolve t.allTwelve = .contradicted := by simpa [h1, ht, hc] using hv
-      exact ⟨t, ht, hc, (resolve_contradicted _).mp ha⟩
+      exact ⟨t, by first | exact ht | rfl, hc, (resolve_contradicted _).mp ha⟩
 
 /-- Shared fixtures, with report-scope semantics only. -/
 def skippedReport : Report := ⟨some 12, some 11, some 0, some 1, some 0⟩
