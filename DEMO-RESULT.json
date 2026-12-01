@@ -1,0 +1,48 @@
+{
+  "mode": "SESSION-ONLY",
+  "document_b": {
+    "record_id": "b0058b9a-391a-4bfc-abe0-ca1b728ed030",
+    "algorithm": "SHA-256, salted, domain separated",
+    "commitment": "89dc5dc943b6b9e5106fbc043a44e1dfd6abd9ca8e600ea5267adf80b517b0dd"
+  },
+  "initial_hypotheses": {
+    "H1": {
+      "claim": "All twelve expected tests passed",
+      "state": "HYPOTHETICAL"
+    },
+    "H2": {
+      "claim": "Runner succeeded with one or more skipped tests",
+      "state": "HYPOTHETICAL"
+    },
+    "H3": {
+      "claim": "Runner failed (nonzero exit code)",
+      "state": "HYPOTHETICAL"
+    },
+    "H4": {
+      "claim": "Test-count record is internally inconsistent",
+      "state": "HYPOTHETICAL"
+    }
+  },
+  "document_d": {
+    "protocol": "SAM-1.0",
+    "record_id": "b0058b9a-391a-4bfc-abe0-ca1b728ed030",
+    "status": "REPORT_CHECKED",
+    "scope": "internal properties of the supplied report only",
+    "counts": {
+      "expected": 12,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 1,
+      "exit_code": 0
+    },
+    "hypotheses": {
+      "H1": "CONTRADICTED",
+      "H2": "VERIFIED",
+      "H3": "CONTRADICTED",
+      "H4": "CONTRADICTED"
+    }
+  },
+  "correction": "The supplied report records 11 passed, 0 failed, and 1 skipped out of 12 expected tests. Full passage of twelve tests is not established.",
+  "revoked_read_denied": true,
+  "qualification": "synthetic report only; no independent software verification"
+}

@@ -1,0 +1,30 @@
+Execution environment (local container):
+Python 3.13.5
+cryptography 46.0.4
+
+test_modified_ciphertext (test_sam.CryptoTests.test_modified_ciphertext) ... ok
+test_randomized_commitment (test_sam.CryptoTests.test_randomized_commitment) ... ok
+test_roundtrip (test_sam.CryptoTests.test_roundtrip) ... ok
+test_wrong_commitment (test_sam.CryptoTests.test_wrong_commitment) ... ok
+test_wrong_key (test_sam.CryptoTests.test_wrong_key) ... ok
+test_wrong_record_id (test_sam.CryptoTests.test_wrong_record_id) ... ok
+test_contradiction_isolation (test_sam.EpistemicTests.test_contradiction_isolation) ... ok
+test_correction_preserves_history (test_sam.EpistemicTests.test_correction_preserves_history) ... ok
+test_counterexample_all_passed (test_sam.EpistemicTests.test_counterexample_all_passed) ... ok
+test_demo (test_sam.EpistemicTests.test_demo) ... ok
+test_initial_hypotheses (test_sam.EpistemicTests.test_initial_hypotheses) ... ok
+test_invalid_counts (test_sam.EpistemicTests.test_invalid_counts) ... ok
+test_no_premature_correction (test_sam.EpistemicTests.test_no_premature_correction) ... ok
+test_no_premature_release (test_sam.EpistemicTests.test_no_premature_release) ... ok
+test_partial_evidence (test_sam.EpistemicTests.test_partial_evidence) ... ok
+test_public_projection (test_sam.EpistemicTests.test_public_projection) ... ok
+test_resolve_synthetic (test_sam.EpistemicTests.test_resolve_synthetic) ... ok
+test_returned_values_are_copies (test_sam.EpistemicTests.test_returned_values_are_copies) ... ok
+test_reviewer_cannot_escalate (test_sam.EpistemicTests.test_reviewer_cannot_escalate) ... ok
+test_revocation_retains_authorized_publication (test_sam.EpistemicTests.test_revocation_retains_authorized_publication) ... ok
+test_unauthorized_read (test_sam.EpistemicTests.test_unauthorized_read) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.006s
+
+OK
