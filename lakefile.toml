@@ -1,0 +1,10 @@
+name = "sam"
+version = "1.0.0"
+defaultTargets = ["SAM", "sam_demo"]
+
+[[lean_lib]]
+name = "SAM"
+
+[[lean_exe]]
+name = "sam_demo"
+root = "Main"
