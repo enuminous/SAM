@@ -129,24 +129,23 @@ theorem principal_read_if_accepted (s : Session) :
     readA s .principal true = some s.original := rfl
 
 theorem reviewer_cannot_grant (s : Session) :
-    step s .reviewer .grant = s := by simp [step, permitted]
+    step s .reviewer .grant = s := rfl
 
 theorem reviewer_cannot_revoke (s : Session) :
-    step s .reviewer .revoke = s := by simp [step, permitted]
+    step s .reviewer .revoke = s := rfl
 
 theorem reviewer_cannot_correct (s : Session) :
-    step s .reviewer .correct = s := by simp [step, permitted]
+    step s .reviewer .correct = s := rfl
 
 theorem reviewer_cannot_release (s : Session) :
-    step s .reviewer .release = s := by simp [step, permitted]
+    step s .reviewer .release = s := rfl
 
 theorem observer_noop (s : Session) (a : Action) :
     step s .observer a = s := by
-  cases a <;> simp [step, permitted, canRead]
+  cases a <;> rfl
 
 theorem principal_grant (s : Session) :
-    (step s .principal .grant).reviewerAccess = .granted := by
-  simp [step, permitted, applyAuthorized]
+    (step s .principal .grant).reviewerAccess = .granted := rfl
 
 theorem principal_revoke (s : Session) (h : s.reviewerAccess = .granted) :
     (step s .principal .revoke).reviewerAccess = .revoked := by
