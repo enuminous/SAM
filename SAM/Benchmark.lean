@@ -112,7 +112,7 @@ def Metrics.add (m : Metrics) : Outcome → Metrics
 
 theorem metrics_add_total (m : Metrics) (o : Outcome) :
     (m.add o).total = m.total + 1 := by
-  cases o <;> simp [Metrics.add, Metrics.total, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
+  cases o <;> simp [Metrics.add, Metrics.total] <;> omega
 
 def aggregate : List Outcome → Metrics
   | [] => {}
