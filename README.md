@@ -70,3 +70,25 @@ No remote repository is created or modified by this archive. Choose a license be
 ## Evidence and limitations
 
 The test log is evidence of the local test execution, not an independently reproduced audit. The sample result is newly computed during package preparation and does not substantiate any earlier unlogged hash or cryptographic execution claim. The prototype has no persistent storage, formal proof, production identity service, independent reviewer attestation, secure deletion mechanism or cross-platform memory synchronization. See `SECURITY.md`.
+
+## Lean 4 formal model
+
+The normative protocol remains [PROTOCOL.md](PROTOCOL.md). The Lean model is an executable formalization of the bounded, single-record reference implementation, not a proof of every informal SAM principle.
+
+- [SAM/Evidence.lean](SAM/Evidence.lean): eight memory states, typed optional evidence, scoped H1–H4 verifier, missing/contradictory evidence and soundness.
+- [SAM/Protocol.lean](SAM/Protocol.lean): A–D data types, principal/reviewer/observer authorization, integrity-receipt gating, revocation, correction, release, immutable origin and commitment, append-only journal, trace soundness.
+- [SAM/Benchmark.lean](SAM/Benchmark.lean): exact field deletion, no false H1 resolution given a consistent latent tally, explicit abstention, baseline counterexamples and accounting.
+- [SAM/Audit.lean](SAM/Audit.lean): axiom inspection for every named theorem.
+- [Main.lean](Main.lean): executable fixtures and protocol trace.
+- [index.html](index.html): browser workbench using real Web Crypto; see [formal scope and mapping](LEAN.md).
+
+The source contains 60 named theorem declarations and 14 examples. This is a source count, **not a claim of a successful build**. The pinned toolchain is Lean 4.28.0, with no Mathlib or third-party Lean package dependency.
+
+```sh
+lake build
+lake exe sam_demo
+lake exe sam_demo --fixtures
+lake env lean SAM/Audit.lean
+```
+
+See [Lean CI](https://github.com/enuminous/SAM/actions/workflows/lean.yml) for actual build and cross-runtime fixture parity evidence.
