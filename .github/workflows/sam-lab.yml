@@ -1,0 +1,46 @@
+name: SAM browser lab conformance
+on:
+  push:
+    paths:
+      - index.html
+      - .github/workflows/sam-lab.yml
+  pull_request:
+    paths:
+      - index.html
+      - .github/workflows/sam-lab.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  conformance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Execute exact embedded JavaScript with Node Web Crypto
+        run: |
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs';
+          import { webcrypto } from 'node:crypto';
+          import vm from 'node:vm';
+          const html = readFileSync('index.html', 'utf8');
+          const script = html.match(/<script>\s*([\s\S]*?)<\/script>/)?.[1];
+          if (!script) throw new Error('Missing script');
+          // Compile entire script, including UI. Execute only engine and tests:
+          new vm.Script(script);
+          const marker = script.lastIndexOf('(function ui()');
+          if (marker < 0) throw new Error('UI entry point not found');
+          const context = vm.createContext({crypto:webcrypto,TextEncoder,TextDecoder,console});
+          const result = await vm.runInContext(
+            script.slice(0,marker) + '\nselfTests(makeEngine(crypto))',context
+          );
+          console.log(JSON.stringify(result,null,2));
+          const pass = result.filter(x=>x.result==='PASS').length;
+          console.log(pass+'/'+result.length+' checks passed (Node Web Crypto, not a browser UI test)');
+          if (result.length !== 23 || pass !== result.length) process.exitCode=1;
+          JS
