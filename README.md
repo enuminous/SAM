@@ -6,6 +6,10 @@
 
 SAM separates claims, hypotheses, verification, provenance and authorization. It preserves unresolved alternatives without inventing certainty, and appends corrections rather than rewriting historical claims.
 
+## Post-quantum master-reference experiment
+
+[EFMW-SAM-PQ-002 — Corrigible Master-Reference Cryptography](experiments/EFMW-SAM-PQ-002/REPORT.md) is an independent exploratory protocol composition inspired by A. Beth Jones's TGS:ATE / ORION master-reference and adaptive constitutional principles. It uses real ML-DSA and SLH-DSA signatures; 28 expected-outcome checks passed, including two explicit security-boundary counterexamples. Exhaustive enumeration checked 8,192 policy configurations. An accurate master prevents modeled unsafe authorization, but the equivalent conventional control agrees in every case and an incorrect master remains a failure boundary. The original SAM-1.0 implementation and normative protocol are unchanged.
+
 ## Run locally
 
 Python 3.10+ is intended; the supplied execution was performed on Python 3.13.5 with cryptography 46.0.4. No network is needed after installing the dependency.
