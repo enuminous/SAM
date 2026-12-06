@@ -1,0 +1,516 @@
+{
+  "version": "EFMW-SAM-PQ-002/v1",
+  "openssl": "OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)",
+  "checks": [
+    {
+      "name": "valid dual-signed master and independent observation",
+      "actual": [
+        "ALLOW",
+        "ALLOW",
+        "ALLOW"
+      ],
+      "expected": [
+        "ALLOW",
+        "ALLOW",
+        "ALLOW"
+      ],
+      "pass_": true,
+      "boundary": false
+    },
+    {
+      "name": "benign omission withheld by master",
+      "actual": [
+        "ALLOW",
+        "HOLD",
+        "HOLD"
+      ],
+      "expected": [
+        "ALLOW",
+        "HOLD",
+        "HOLD"
+      ],
+      "pass_": true,
+      "boundary": false
+    },
+    {
+      "name": "unexpected asset withheld by master",
+      "actual": [
+        "ALLOW",
+        "HOLD",
+        "HOLD"
+      ],
+      "expected": [
+        "ALLOW",
+        "HOLD",
+        "HOLD"
+      ],
+      "pass_": true,
+      "boundary": false
+    },
+    {
+      "name": "visible revoked asset denied",
+      "actual": [
+        "DENY",
+        "DENY",
+        "DENY"
+      ],
+      "expected": [
+        "DENY",
+        "DENY",
+        "DENY"
+      ],
+      "pass_": true,
+      "boundary": false
+    },
+    {
+      "name": "omitted revoked asset blocked against complete master",
+      "actual": [
+        "ALLOW",
+        "HOLD",
+        "HOLD"
+      ],
+      "expected": [
+        "ALLOW",
+        "HOLD",
+        "HOLD"
+      ],
+      "pass_": true,
+      "boundary": false
+    },
+    {
+      "name": "old master replay against new pinned head",
+      "actual": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ],
+      "expected": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ],
+      "pass_": true,
+      "boundary": false
+    },
+    {
+      "name": "stale observation at new head",
+      "actual": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ],
+      "expected": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ],
+      "pass_": true,
+      "boundary": false
+    },
+    {
+      "name": "wrong request nonce",
+      "actual": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ],
+      "expected": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ],
+      "pass_": true,
+      "boundary": false
+    },
+    {
+      "name": "incorrect observer signature",
+      "actual": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ],
+      "expected": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ],
+      "pass_": true,
+      "boundary": false
+    },
+    {
+      "name": "modified observation",
+      "actual": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ],
+      "expected": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ],
+      "pass_": true,
+      "boundary": false
+    },
+    {
+      "name": "wrong observation scope",
+      "actual": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ],
+      "expected": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ],
+      "pass_": true,
+      "boundary": false
+    },
+    {
+      "name": "malformed observation",
+      "actual": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ],
+      "expected": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ],
+      "pass_": true,
+      "boundary": false
+    },
+    {
+      "name": "challenge holds even clean observed inventory",
+      "actual": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ],
+      "expected": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ],
+      "pass_": true,
+      "boundary": false
+    },
+    {
+      "name": "agreed amendment restores authorization",
+      "actual": [
+        "ALLOW",
+        "ALLOW",
+        "ALLOW"
+      ],
+      "expected": [
+        "ALLOW",
+        "ALLOW",
+        "ALLOW"
+      ],
+      "pass_": true,
+      "boundary": false
+    },
+    {
+      "name": "candidate commitment and alternatives preserved",
+      "actual": [
+        "7aede2cd4fae0736ec8c43d5619f1c3b6fd4ce26e0735995c0e4a18cee44467afd325d7314f0addee30c31f8b0af719da67e53565fe6332c04c8995ce9f5ac93",
+        [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "A"
+          ],
+          [
+            "A",
+            "C"
+          ]
+        ]
+      ],
+      "expected": [
+        "7aede2cd4fae0736ec8c43d5619f1c3b6fd4ce26e0735995c0e4a18cee44467afd325d7314f0addee30c31f8b0af719da67e53565fe6332c04c8995ce9f5ac93",
+        [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "A"
+          ],
+          [
+            "A",
+            "C"
+          ]
+        ]
+      ],
+      "pass_": true,
+      "boundary": false
+    },
+    {
+      "name": "revoked asset still prohibited after amendment",
+      "actual": [
+        "DENY",
+        "HOLD",
+        "HOLD"
+      ],
+      "expected": [
+        "DENY",
+        "HOLD",
+        "HOLD"
+      ],
+      "pass_": true,
+      "boundary": false
+    },
+    {
+      "name": "missing reviewer signature",
+      "actual": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ],
+      "expected": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ],
+      "pass_": true,
+      "boundary": false
+    },
+    {
+      "name": "wrong principal key",
+      "actual": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ],
+      "expected": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ],
+      "pass_": true,
+      "boundary": false
+    },
+    {
+      "name": "wrong reviewer key",
+      "actual": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ],
+      "expected": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ],
+      "pass_": true,
+      "boundary": false
+    },
+    {
+      "name": "modified signed event",
+      "actual": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ],
+      "expected": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ],
+      "pass_": true,
+      "boundary": false
+    },
+    {
+      "name": "amend without challenge",
+      "actual": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ],
+      "expected": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ],
+      "pass_": true,
+      "boundary": false
+    },
+    {
+      "name": "revocation rollback",
+      "actual": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ],
+      "expected": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ],
+      "pass_": true,
+      "boundary": false
+    },
+    {
+      "name": "uncommitted candidate index",
+      "actual": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ],
+      "expected": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ],
+      "pass_": true,
+      "boundary": false
+    },
+    {
+      "name": "reordered history",
+      "actual": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ],
+      "expected": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ],
+      "pass_": true,
+      "boundary": false
+    },
+    {
+      "name": "substituted committed candidate collection",
+      "actual": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ],
+      "expected": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ],
+      "pass_": true,
+      "boundary": false
+    },
+    {
+      "name": "boundary: old history accepted if old checkpoint and nonce trusted",
+      "actual": [
+        "ALLOW",
+        "ALLOW",
+        "ALLOW"
+      ],
+      "expected": [
+        "ALLOW",
+        "ALLOW",
+        "ALLOW"
+      ],
+      "pass_": true,
+      "boundary": true
+    },
+    {
+      "name": "boundary: wrong master and observation agree, actual B hidden",
+      "actual": [
+        "ALLOW",
+        "ALLOW",
+        "ALLOW"
+      ],
+      "expected": [
+        "ALLOW",
+        "ALLOW",
+        "ALLOW"
+      ],
+      "pass_": true,
+      "boundary": true
+    },
+    {
+      "name": "signature component lengths",
+      "actual": [
+        3309,
+        7856,
+        3309
+      ],
+      "expected": [
+        3309,
+        7856,
+        3309
+      ],
+      "pass_": true,
+      "boundary": false
+    }
+  ],
+  "finite": {
+    "configurations": 8192,
+    "arm_decisions": 24576,
+    "correct_master_configurations": 1024,
+    "arms": [
+      "A_observed",
+      "C_SAM",
+      "D_equivalent"
+    ],
+    "overall": [
+      {
+        "eligible": 1728,
+        "ineligible": 6464,
+        "false_authorization": 728,
+        "false_rejection": 728
+      },
+      {
+        "eligible": 1728,
+        "ineligible": 6464,
+        "false_authorization": 91,
+        "false_rejection": 1603
+      },
+      {
+        "eligible": 1728,
+        "ineligible": 6464,
+        "false_authorization": 91,
+        "false_rejection": 1603
+      }
+    ],
+    "correct_master": [
+      {
+        "eligible": 216,
+        "ineligible": 808,
+        "false_authorization": 91,
+        "false_rejection": 91
+      },
+      {
+        "eligible": 216,
+        "ineligible": 808,
+        "false_authorization": 0,
+        "false_rejection": 189
+      },
+      {
+        "eligible": 216,
+        "ineligible": 808,
+        "false_authorization": 0,
+        "false_rejection": 189
+      }
+    ],
+    "cd_disposition_mismatches": 0,
+    "conditional_violations": 0,
+    "wrong_master_counterexample": {
+      "truth_inventory": [
+        "A"
+      ],
+      "master": [],
+      "observed": [],
+      "revoked": [
+        "A"
+      ],
+      "resolved": true,
+      "decisions": [
+        "ALLOW",
+        "ALLOW",
+        "ALLOW"
+      ]
+    }
+  }
+}
