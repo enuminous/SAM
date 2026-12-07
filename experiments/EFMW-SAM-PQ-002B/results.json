@@ -1,0 +1,255 @@
+{
+  "profile": "EFMW-SAM-PQ-002B/v1",
+  "runtime": {
+    "python": "3.12.16",
+    "openssl": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)"
+  },
+  "signed_grant_matrix": [
+    {
+      "grant": 0,
+      "evidence": 0,
+      "control": "accept",
+      "scoped": "accept"
+    },
+    {
+      "grant": 0,
+      "evidence": 1,
+      "control": "accept",
+      "scoped": "reject"
+    },
+    {
+      "grant": 0,
+      "evidence": 2,
+      "control": "accept",
+      "scoped": "reject"
+    },
+    {
+      "grant": 0,
+      "evidence": 3,
+      "control": "accept",
+      "scoped": "reject"
+    },
+    {
+      "grant": 1,
+      "evidence": 0,
+      "control": "accept",
+      "scoped": "reject"
+    },
+    {
+      "grant": 1,
+      "evidence": 1,
+      "control": "accept",
+      "scoped": "accept"
+    },
+    {
+      "grant": 1,
+      "evidence": 2,
+      "control": "accept",
+      "scoped": "reject"
+    },
+    {
+      "grant": 1,
+      "evidence": 3,
+      "control": "accept",
+      "scoped": "reject"
+    },
+    {
+      "grant": 2,
+      "evidence": 0,
+      "control": "accept",
+      "scoped": "reject"
+    },
+    {
+      "grant": 2,
+      "evidence": 1,
+      "control": "accept",
+      "scoped": "reject"
+    },
+    {
+      "grant": 2,
+      "evidence": 2,
+      "control": "accept",
+      "scoped": "accept"
+    },
+    {
+      "grant": 2,
+      "evidence": 3,
+      "control": "accept",
+      "scoped": "reject"
+    },
+    {
+      "grant": 3,
+      "evidence": 0,
+      "control": "accept",
+      "scoped": "reject"
+    },
+    {
+      "grant": 3,
+      "evidence": 1,
+      "control": "accept",
+      "scoped": "reject"
+    },
+    {
+      "grant": 3,
+      "evidence": 2,
+      "control": "accept",
+      "scoped": "reject"
+    },
+    {
+      "grant": 3,
+      "evidence": 3,
+      "control": "accept",
+      "scoped": "accept"
+    }
+  ],
+  "controls": {
+    "readings_01": "evidence threshold",
+    "readings_10": "evidence threshold",
+    "readings_00": "evidence threshold",
+    "receipt_for_different_action": "evidence scope",
+    "receipt_for_different_genesis": "evidence scope",
+    "receipt_from_different_checkpoint": "evidence scope",
+    "missing_reviewer": "required signatures",
+    "different_receipt_signature": "OpenSSL operation failed: pkeyutl",
+    "opening_changed_index": "opening root",
+    "opening_changed_text": "opening root",
+    "opening_changed_salt": "opening root",
+    "opening_changed_path": "opening root"
+  },
+  "public_replay": {
+    "granted_slots_by_prefix": [
+      [],
+      [
+        0
+      ],
+      [],
+      [
+        0
+      ]
+    ],
+    "wrong_candidate_target": 0,
+    "wrong_candidate_evidence_slot": 1,
+    "wrong_candidate_all_signatures_valid": true,
+    "wrong_candidate_strictly_rejected": true,
+    "historical_opening_valid": true,
+    "truncated_journal_rejected_against_final_pin": true
+  },
+  "identical_receipt_external_origin_boundary": [
+    {
+      "assumed_external_origin": 0,
+      "attested_slot": 0,
+      "accepted_slots": [
+        0
+      ]
+    },
+    {
+      "assumed_external_origin": 1,
+      "attested_slot": 0,
+      "accepted_slots": [
+        0
+      ]
+    }
+  ],
+  "disclosure": {
+    "hidden_utf8_bytes": [
+      18,
+      4098
+    ],
+    "fixed_metadata_worlds": [
+      {
+        "count": 4,
+        "target": 1,
+        "evidence_slot": 1,
+        "readings": [
+          true,
+          true
+        ],
+        "public_bytes": 58307,
+        "journal_plus_first_opening_bytes": 58705,
+        "first_opened_slots": [
+          0
+        ],
+        "second_opened_slots": [
+          0,
+          1
+        ],
+        "sibling_hashes_per_opening": 2,
+        "sibling_digest_bytes_per_opening": 128,
+        "unopened_plaintext_literal_hits": 0,
+        "unopened_raw_salt_hits": 0
+      },
+      {
+        "count": 4,
+        "target": 1,
+        "evidence_slot": 1,
+        "readings": [
+          true,
+          true
+        ],
+        "public_bytes": 58307,
+        "journal_plus_first_opening_bytes": 58705,
+        "first_opened_slots": [
+          0
+        ],
+        "second_opened_slots": [
+          0,
+          1
+        ],
+        "sibling_hashes_per_opening": 2,
+        "sibling_digest_bytes_per_opening": 128,
+        "unopened_plaintext_literal_hits": 0,
+        "unopened_raw_salt_hits": 0
+      }
+    ],
+    "revealing_schedule_worlds": [
+      {
+        "count": 4,
+        "target": 1,
+        "evidence_slot": 1,
+        "readings": [
+          true,
+          true
+        ],
+        "public_bytes": 58307,
+        "journal_plus_first_opening_bytes": 58705,
+        "first_opened_slots": [
+          0
+        ],
+        "second_opened_slots": [
+          0,
+          1
+        ],
+        "sibling_hashes_per_opening": 2,
+        "sibling_digest_bytes_per_opening": 128,
+        "unopened_plaintext_literal_hits": 0,
+        "unopened_raw_salt_hits": 0
+      },
+      {
+        "count": 4,
+        "target": 2,
+        "evidence_slot": 2,
+        "readings": [
+          true,
+          true
+        ],
+        "public_bytes": 58307,
+        "journal_plus_first_opening_bytes": 58705,
+        "first_opened_slots": [
+          0
+        ],
+        "second_opened_slots": [
+          0,
+          2
+        ],
+        "sibling_hashes_per_opening": 2,
+        "sibling_digest_bytes_per_opening": 128,
+        "unopened_plaintext_literal_hits": 0,
+        "unopened_raw_salt_hits": 0
+      }
+    ],
+    "schedule_world_predictions": [
+      0,
+      1
+    ]
+  }
+}

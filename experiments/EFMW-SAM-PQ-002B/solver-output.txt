@@ -1,0 +1,15 @@
+4.13.3.0
+1 wrong-slot grant impossible
+unsat
+2 signed control admits a wrong slot
+sat
+3 scoped grant reachable
+sat
+4 initially empty permissions satisfy support invariant
+unsat
+5 grant preserves support invariant at every queried slot
+unsat
+6 withdrawal preserves support invariant at every queried slot
+unsat
+7 two worlds choosing distinct published slots cannot have the same public record
+unsat
