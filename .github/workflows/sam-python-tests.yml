@@ -1,0 +1,33 @@
+name: SAM Python tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "sam.py"
+      - "henry.py"
+      - "test_sam.py"
+      - "test_henry.py"
+      - "requirements.txt"
+      - ".github/workflows/sam-python-tests.yml"
+  pull_request:
+    paths:
+      - "sam.py"
+      - "henry.py"
+      - "test_sam.py"
+      - "test_henry.py"
+      - "requirements.txt"
+      - ".github/workflows/sam-python-tests.yml"
+
+jobs:
+  python-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Run SAM and Henry tests
+        run: python -m unittest -v test_sam.py test_henry.py
