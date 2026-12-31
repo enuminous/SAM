@@ -8,6 +8,8 @@ SAM separates claims, hypotheses, verification, provenance and authorization. It
 
 ## Henry coordination layer (SAM-HENRY-001)
 
+**Henry framework author:** John Holder.
+
 The optional `henry.py` module adds a deterministic coordination layer inspired by Henry's proposed architecture: observed-activity attention assignment, asymmetric logic/counterexample routing, source-grounded proposal admission through Sofia, a labeled blackboard with expiry, and a document claim/vocabulary bridge. It is provider-agnostic: feeler models are external, untrusted producers and are not executed by this module. Gate admission validates schema, assignment authority and exact source spans; it does **not** verify truth or authorize a proposition's promotion to VERIFIED. The module is a local reference prototype, not a security boundary or persistent service.
 
 Run its tests with `python -m unittest -v test_henry.py`. See [HENRY.md](HENRY.md) for scope, contracts, limitations and the proposed next experiments.
