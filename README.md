@@ -6,6 +6,12 @@
 
 SAM separates claims, hypotheses, verification, provenance and authorization. It preserves unresolved alternatives without inventing certainty, and appends corrections rather than rewriting historical claims.
 
+## Henry coordination layer (SAM-HENRY-001)
+
+The optional `henry.py` module adds a deterministic coordination layer inspired by Henry's proposed architecture: observed-activity attention assignment, asymmetric logic/counterexample routing, source-grounded proposal admission through Sofia, a labeled blackboard with expiry, and a document claim/vocabulary bridge. It is provider-agnostic: feeler models are external, untrusted producers and are not executed by this module. Gate admission validates schema, assignment authority and exact source spans; it does **not** verify truth or authorize a proposition's promotion to VERIFIED. The module is a local reference prototype, not a security boundary or persistent service.
+
+Run its tests with `python -m unittest -v test_henry.py`. See [HENRY.md](HENRY.md) for scope, contracts, limitations and the proposed next experiments.
+
 ## Post-quantum master-reference experiment
 
 [EFMW-SAM-PQ-002 — Corrigible Master-Reference Cryptography](experiments/EFMW-SAM-PQ-002/REPORT.md) is an independent exploratory protocol composition inspired by A. Beth Jones's TGS:ATE / ORION master-reference and adaptive constitutional principles. It uses real ML-DSA and SLH-DSA signatures; 28 expected-outcome checks passed, including two explicit security-boundary counterexamples. Exhaustive enumeration checked 8,192 policy configurations. An accurate master prevents modeled unsafe authorization, but the equivalent conventional control agrees in every case and an incorrect master remains a failure boundary. The original SAM-1.0 implementation and normative protocol are unchanged.
