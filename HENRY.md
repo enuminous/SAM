@@ -1,5 +1,6 @@
 # SAM-HENRY-001 — Henry Coordination Layer
 
+**Henry framework author:** John Holder.  
 **Status:** published reference implementation; deterministic local prototype.  
 **Scope:** attention assignment, two-feeler routing, Sofia admission gate, labeled blackboard, source-grounded document bridge.  
 **Non-claims:** no model execution, factual verification, persistent memory, production security, or consciousness inference.
