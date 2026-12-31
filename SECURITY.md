@@ -14,3 +14,8 @@ This is a single-record, single-process teaching and research prototype. Do not 
 ## Before deployment
 
 Specify a threat model; introduce authenticated principal and reviewer identities; implement isolated persistent stores and key management; design signed and independently anchored verification records; define standardized commitment openings; implement retention and revocation policies; add domain-specific verifiers and explicit uncertainty semantics; test concurrency and failure recovery; then arrange independent security review and reproducibility testing.
+
+
+## Post-quantum transition note
+
+See [PQC-REMEDIATION-001.md](PQC-REMEDIATION-001.md) for the 2026-12-30 USG follow-up remediation policy. The core reference implementation currently uses AES-256-GCM and SHA-256 and contains no public-key operation in `sam.py`. This is not evidence about external deployments, network dependencies, hosts or future integrations. The EFMW-SAM-PQ-002 experiment uses ML-DSA and SLH-DSA in a bounded exploratory protocol; it is not production PQC certification. Any networked or production SAM deployment requires a complete cryptographic inventory, approved migration profile, implementation validation and independent review.
