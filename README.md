@@ -22,6 +22,10 @@ Run its tests with `python -m unittest -v test_henry.py`. See [HENRY.md](HENRY.m
 
 [EFMW-SAM-PQ-002B — Immutable hypothesis commitments with dynamic evidence-based authorization](experiments/EFMW-SAM-PQ-002B/REPORT.md) tests the extension proposed by Lux “Freya” Stone and Asa Rah. A public verifier accepted all four correctly scoped replication grants and rejected all twelve signed grants backed by evidence for another slot. The public agenda identified the hidden scenario in a two-world disclosure test. The report includes the policy proof, signed replay fixture and limits of the privacy result.
 
+## Post-quantum remediation
+
+[ SAM-PQC-REMEDIATION-001 — Post-Quantum Cryptography Migration and Assurance ](PQC-REMEDIATION-001.md) records the 2026-12-30 USG follow-up priorities, SAM-specific cryptographic inventory, migration workflow, evidence requirements and non-claims. The core prototype currently uses AES-256-GCM and SHA-256 and has no public-key operation in `sam.py`; this source-level observation is not a deployment inventory or PQC certification. The existing EFMW-SAM-PQ-002 ML-DSA/SLH-DSA experiment is exploratory, not a production migration.
+
 ## Run locally
 
 Python 3.10+ is intended; the supplied execution was performed on Python 3.13.5 with cryptography 46.0.4. No network is needed after installing the dependency.
